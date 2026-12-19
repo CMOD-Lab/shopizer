@@ -18,7 +18,7 @@ import org.apache.http.util.EntityUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -80,7 +80,7 @@ public class CaptchaRequestUtils {
 	      // Use caution: ensure correct character encoding and is not binary data
 	      //System.out.println(new String(responseBody));
 	      
-	      String json = new String(responseBody);
+	      String json = new String(responseBody, StandardCharsets.UTF_8);
 	      
 	      Map<String,String> map = new HashMap<String,String>();
 	  	  ObjectMapper mapper = new ObjectMapper();

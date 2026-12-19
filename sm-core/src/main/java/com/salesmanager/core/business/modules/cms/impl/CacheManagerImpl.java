@@ -1,6 +1,9 @@
 package com.salesmanager.core.business.modules.cms.impl;
 
+import javax.security.auth.Subject;
+
 import org.infinispan.Cache;
+import org.infinispan.security.Security;
 import org.infinispan.configuration.cache.Configuration;
 import org.infinispan.configuration.cache.ConfigurationBuilder;
 import org.infinispan.manager.EmbeddedCacheManager;
@@ -24,6 +27,22 @@ public abstract class CacheManagerImpl implements CacheManager {
   protected void init(String namedCache, String locationFolder) {
 
 
+    // Infinispan 9.4 calls Subject.getSubject(context) when the manager and
+    // caches start, which the JDK cannot service without a SecurityManager on
+    // Java 17+; run the start under an explicit subject instead (mirrors the
+    // Security.doAs contract).
+    try {
+      Security.doAs(new Subject(), (java.security.PrivilegedAction<Void>) () -> {
+        initInner(namedCache, locationFolder);
+        return null;
+      });
+    } catch (Exception e) {
+      LOGGER.error("Error while instantiating CmsImageFileManager", e);
+    }
+
+  }
+
+  private void initInner(String namedCache, String locationFolder) {
     try {
 
       this.location = locationFolder;

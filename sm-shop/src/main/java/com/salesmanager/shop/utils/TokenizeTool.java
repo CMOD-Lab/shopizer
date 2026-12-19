@@ -1,5 +1,6 @@
 package com.salesmanager.shop.utils;
 
+import java.nio.charset.StandardCharsets;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -38,9 +39,9 @@ public class TokenizeTool {
 		
 		Cipher aes = Cipher.getInstance(CIPHER); 
 		aes.init(Cipher.ENCRYPT_MODE, key); 
-		byte[] ciphertext = aes.doFinal(token.getBytes()); 
+		byte[] ciphertext = aes.doFinal(token.getBytes(StandardCharsets.UTF_8)); 
 		
-		return new String(ciphertext);
+		return new String(ciphertext, StandardCharsets.UTF_8);
 		
 		
 	}

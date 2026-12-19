@@ -1,5 +1,7 @@
 package com.salesmanager.core.business.modules.utils;
 
+import java.nio.charset.StandardCharsets;
+
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
@@ -28,11 +30,11 @@ public final class EncryptionImpl implements Encryption {
 		// Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
 		// NEED TO UNDERSTAND WHY PKCS5Padding DOES NOT WORK
 		Cipher cipher = Cipher.getInstance(CYPHER_SPEC);
-		SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(), KEY_SPEC);
+		SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(StandardCharsets.UTF_8), KEY_SPEC);
 		IvParameterSpec ivSpec = new IvParameterSpec(IV_P
-				.getBytes());
+				.getBytes(StandardCharsets.UTF_8));
 		cipher.init(Cipher.ENCRYPT_MODE, keySpec, ivSpec);
-		byte[] inpbytes = value.getBytes();
+		byte[] inpbytes = value.getBytes(StandardCharsets.UTF_8);
 		byte[] encrypted = cipher.doFinal(inpbytes);
 		return bytesToHex(encrypted);
 		
@@ -49,13 +51,13 @@ public final class EncryptionImpl implements Encryption {
 		// NEED TO UNDERSTAND WHY PKCS5Padding DOES NOT WORK
 		// Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
 		Cipher cipher = Cipher.getInstance(CYPHER_SPEC);
-		SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(), KEY_SPEC);
+		SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(StandardCharsets.UTF_8), KEY_SPEC);
 		IvParameterSpec ivSpec = new IvParameterSpec(IV_P
-				.getBytes());
+				.getBytes(StandardCharsets.UTF_8));
 		cipher.init(Cipher.DECRYPT_MODE, keySpec, ivSpec);
 		byte[] outText;
 		outText = cipher.doFinal(hexToBytes(value));
-		return new String(outText);
+		return new String(outText, StandardCharsets.UTF_8);
 		
 		
 	}

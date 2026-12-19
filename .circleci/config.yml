@@ -11,7 +11,7 @@ orbs:
 executors:
   shopizer-ci:
     docker:
-      - image: shopizerecomm/ci:java11
+      - image: shopizerecomm/ci:java25
         auth:
           username: shopizerecomm
           password: $DOCKERHUB_PASSWORD  

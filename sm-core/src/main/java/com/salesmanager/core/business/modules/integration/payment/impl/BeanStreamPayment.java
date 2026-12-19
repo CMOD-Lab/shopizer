@@ -1,5 +1,6 @@
 package com.salesmanager.core.business.modules.integration.payment.impl;
 
+import java.nio.charset.StandardCharsets;
 import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -16,7 +17,7 @@ import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.UUID;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -356,7 +357,7 @@ public class BeanStreamPayment implements PaymentModule {
 			int rc = conn.getResponseCode();
 			if (rc != -1) {
 				is = new BufferedReader(new InputStreamReader(conn
-						.getInputStream()));
+						.getInputStream(), StandardCharsets.UTF_8));
 				String _line = null;
 				while (((_line = is.readLine()) != null)) {
 					respText = respText + _line;

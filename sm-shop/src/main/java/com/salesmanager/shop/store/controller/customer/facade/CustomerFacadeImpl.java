@@ -3,6 +3,7 @@
  */
 package com.salesmanager.shop.store.controller.customer.facade;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
@@ -11,7 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
@@ -404,7 +405,7 @@ public class CustomerFacadeImpl implements CustomerFacade {
         customer.setNick(userName);
       }
       if (StringUtils.isBlank(customer.getPassword())) {
-        String password = new String(UUID.generateRandomBytes());
+        String password = new String(UUID.generateRandomBytes(), StandardCharsets.UTF_8);
         String encodedPassword = passwordEncoder.encode(password);
         customer.setPassword(encodedPassword);
       }
@@ -646,7 +647,7 @@ public class CustomerFacadeImpl implements CustomerFacade {
 
     String password = customer.getPassword();
     if (StringUtils.isBlank(password)) {
-      password = new String(UUID.generateRandomBytes());
+      password = new String(UUID.generateRandomBytes(), StandardCharsets.UTF_8);
       customer.setPassword(password);
     }
 
@@ -706,7 +707,7 @@ public class CustomerFacadeImpl implements CustomerFacade {
 
     String password = customer.getPassword();
     if (StringUtils.isBlank(password)) {
-      password = new String(UUID.generateRandomBytes());
+      password = new String(UUID.generateRandomBytes(), StandardCharsets.UTF_8);
       customer.setPassword(password);
     }
 
@@ -861,7 +862,7 @@ public class CustomerFacadeImpl implements CustomerFacade {
   public void resetPassword(Customer customer, MerchantStore store, Language language) {
 
 
-    String password = new String(UUID.generateRandomBytes());
+    String password = new String(UUID.generateRandomBytes(), StandardCharsets.UTF_8);
     String encodedPassword = passwordEncoder.encode(password);
 
     customer.setPassword(encodedPassword);

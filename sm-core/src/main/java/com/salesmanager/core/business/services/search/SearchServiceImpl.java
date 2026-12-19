@@ -1,5 +1,6 @@
 package com.salesmanager.core.business.services.search;
 
+import java.nio.charset.StandardCharsets;
 import java.io.File;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -11,8 +12,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import javax.annotation.PostConstruct;
-import javax.inject.Inject;
+import jakarta.annotation.PostConstruct;
+import jakarta.inject.Inject;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -513,7 +514,7 @@ public class SearchServiceImpl implements com.salesmanager.core.business.service
 		File f = res.getFile();
 		
 		return new String(
-			      Files.readAllBytes(f.toPath()));
+			      Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
 	}
 
 }
